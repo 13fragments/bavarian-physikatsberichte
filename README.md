@@ -4,10 +4,18 @@ End-to-end harvesting, transcription, accuracy evaluation, and image-verified ex
 
 **Dataset release:** version `0.9.0-pre-paleographer-review`, Zenodo DOI `10.5281/zenodo.24523214` (`https://doi.org/10.5281/zenodo.24523214`), Hugging Face `https://huggingface.co/datasets/13fragments/bavarian-physikatsberichte`. Cite all versions with the concept DOI `10.5281/zenodo.24523213`.
 
+**Collection:** [German handwriting: Kurrent and Sütterlin](https://huggingface.co/collections/13fragments/german-handwriting-kurrent-and-sutterlin-6afdcf54bc1c33e08c19ac1b) ties together this 26,325-page worked archive corpus, the open 1B model, its offline GGUF files (`24 s`/page median on Apple M1 Pro), the browser demo Space, and the sealed double-keyed [Kurrent Pages Benchmark](https://github.com/13fragments/kurrent-pages).
+
+**Run the same model on your own scans with zero install:**
+
+```bash
+uv run https://huggingface.co/13fragments/kurrent-transcriber-1b/resolve/main/transcribe.py input/
+```
+
 ## Summary of outputs
 
 1. **Complete transcription (`212` volumes, `26,325` pages):** Compressed per-volume `JSONL` files under `data/transcripts/`, produced with `Kurrent Transcriber 1B` (`https://huggingface.co/13fragments/kurrent-transcriber-1b`, `CC BY-SA 4.0`, DOI `10.5281/zenodo.24342061`, release stack `re-v1`). Corpus audit (`data/dataset/corpus_audit.json`) verifies exact `1..canvas_count` sequences and flags `498` consecutive duplicate frames (`493` exact image-hash duplicates + `5` text near-duplicates; `25,827` unique pages).
-2. **In-corpus accuracy evaluation (`30` pages, `30` distinct volumes):** LLM-agent blind image keying by Gemini 4 Carbon (High) (`4.33%` median `cer_norm`) plus word-for-word ink adjudication (`3.45%` median `cer_norm`, `2.99%` on `25` running-prose sheets) under the `Kurrent Pages Benchmark` protocol (`data/dataset/in_corpus_accuracy_eval.{csv,json}`).
+2. **In-corpus accuracy evaluation (`30` pages, `30` distinct volumes):** LLM-agent blind image keying by Gemini 4 Carbon (High) (`4.33%` median `cer_norm`) plus word-for-word ink adjudication (`3.45%` median `cer_norm`, `2.99%` on `25` running-prose sheets) under the diplomatic `Kurrent Pages Benchmark` protocol (no silent spelling modernization or abbreviation expansion; `data/dataset/in_corpus_accuracy_eval.{csv,json}`).
 3. **Image-verified structured epidemiology (`239` canonical districts across 7 regions):** `data/dataset/verified_bavaria_1860_infant_feeding.csv` and `map_bavaria_1860_infant_feeding.geojson` (separating `imr_pct_of_births` from `infant_share_of_all_deaths_pct` with stillbirth/approximate/age-window flags), `data/dataset/epidemiology_summary_stats.json` (strict sensitivity slices + Mann-Whitney `AUC = 0.922`), and `data/dataset/verification_viewer.html`.
 4. **Passage-level evidence and folk-medicine tables:** `data/dataset/verified_bavaria_1860_folk_medicine.csv` (`57` verified accounts) and `data/dataset/verified_passages.csv` (every primary and secondary quotation cited in Articles 1 and 2).
 5. **Publication texts and figures:** `publication/FACTS.md`, `publication/article_1_infant_feeding_draft.md` (published on 2026-11-25), `publication/article_2_folk_medicine_outline_and_quotes.md` (outline, not published), `publication/posts/` (short social-media posts with image-checked quotes), and `publication/figures/` (eight cropped manuscript strips plus the district-seat maps `fig_bavaria_1860_feeding_map.png` and `fig_bavaria_1860_goiter_map.png`).

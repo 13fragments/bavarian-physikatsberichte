@@ -6,11 +6,30 @@ End-to-end harvesting, transcription, accuracy evaluation, and image-verified ex
 
 **Collection:** [German handwriting: Kurrent and Sütterlin](https://huggingface.co/collections/13fragments/german-handwriting-kurrent-and-sutterlin-6afdcf54bc1c33e08c19ac1b) ties together this 26,325-page worked archive corpus, the open 1B model, its offline GGUF files (`24 s`/page median on Apple M1 Pro), the browser demo Space, and the sealed double-keyed [Kurrent Pages Benchmark](https://github.com/13fragments/kurrent-pages).
 
-**Run the same model on your own scans with zero install:**
+**Try the release model immediately from any directory on one `350 KB` page from this survey (`Wassertrüdingen`, Public Domain Mark 1.0):**
 
 ```bash
-uv run https://huggingface.co/13fragments/kurrent-transcriber-1b/resolve/main/transcribe.py input/
+uv run https://huggingface.co/13fragments/kurrent-transcriber-1b/resolve/main/transcribe.py \
+  https://api.digitale-sammlungen.de/iiif/image/v2/bsb00145142_00171/full/full/0/default.jpg --raw
+
+# Or run offline with GGUF (`1.47 GB`, no PyTorch / NVIDIA GPU) on your own scans:
+uv run https://huggingface.co/13fragments/kurrent-transcriber-1b-GGUF/resolve/main/transcribe.py input/
 ```
+
+## Scope
+
+- **In scope:** all `212` digitized `BSB Cgm 6874` volumes (`26,325` archival pages across seven *Regierungsbezirke*, `25,827` unique non-duplicate pages), a `30`-volume ink-adjudicated accuracy sample, and `239` image-verified district tables (`226` LLM-verified against BSB scans).
+- **Out of scope:** Upper Bavaria (`Oberbayern`, absent from `BSB Cgm 6874` and held at Stadtarchiv München), unreviewed raw text as finished paleographic ground truth, or statistical generalization outside the documented denominator/sensitivity slices.
+
+## Corpus & verification matrix
+
+| Layer | Coverage | Verification & licence |
+|---|---|---|
+| Full-corpus machine text | `212` volumes, `26,325` pages (`498` duplicate frames flagged) | Complete `1..canvas_count` audit; `Kurrent Transcriber 1B` (`CC BY-SA 4.0`) |
+| In-corpus accuracy sample | `30` pages (`30` volumes, seed `18580421`) | `4.33%` blind-keyed / `3.45%` ink-adjudicated median `cer_norm` |
+| Structured district tables | `239` canonical 1860 districts (`226` image-checked) | Separates `imr_pct_of_births` vs. infant death share (`CC BY-SA 4.0`) |
+| Folk-medicine & passage tables | `57` verified accounts + all cited quotations | Keyed against BSB IIIF images; open professional paleographer review noted |
+| Archival page scans | MDZ / Bayerische Staatsbibliothek IIIF | `Public Domain Mark 1.0` fetched programmatically |
 
 ## Summary of outputs
 

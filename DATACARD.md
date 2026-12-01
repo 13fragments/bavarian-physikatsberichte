@@ -20,6 +20,25 @@ This companion dataset releases three linked layers:
 2. **Volume-clustered `30`-page in-corpus accuracy evaluation** across `30` distinct volumes, reporting both strictly blind-keyed (`4.33%` median `cer_norm`) and ink-adjudicated (`3.45%` median `cer_norm`) metrics under the `Kurrent Pages Benchmark` protocol, along with all reference texts (`eval_sample_references.tar.gz`).
 3. **Image-verified structured tables** covering all `239` canonical 1860 districts (separated birth-cohort infant mortality vs. infant share of all deaths, feeding practice, pacifiers, sedatives, goiter, and cretinism), `57` folk-medicine passages, and a normalized `verified_passages.csv` table indexing every published quotation.
 
+### Scope & quickstart
+
+- **In scope:** `BSB Cgm 6874` machine transcriptions across seven Bavarian *Regierungsbezirke*, blind and ink-adjudicated `30`-page evaluation metrics, and `239` canonical 1860 district records.
+- **Out of scope:** Upper Bavaria (`Oberbayern`, preserved at Stadtarchiv München outside `BSB Cgm 6874`), unreviewed draft lines as edited diplomatic editions, and cross-district claims ignoring the denominator/stillbirth flags.
+
+```bash
+# Test Kurrent Transcriber 1B directly on one 350 KB page from this survey (Wassertrüdingen, PDM 1.0):
+uv run https://huggingface.co/13fragments/kurrent-transcriber-1b/resolve/main/transcribe.py \
+  https://api.digitale-sammlungen.de/iiif/image/v2/bsb00145142_00171/full/full/0/default.jpg --raw
+```
+
+| Layer | Scale | Status / metric |
+|---|---|---|
+| Machine transcriptions | `212` volumes (`26,325` pages; `25,827` unique) | Audited `1..canvas_count`, `498` duplicate frames flagged |
+| In-corpus accuracy eval | `30` pages (`30` volumes) | `4.33%` blind / `3.45%` ink-adjudicated median `cer_norm` |
+| District epidemiology | `239` districts (`226` image-checked) | Separates birth-cohort IMR vs. share of deaths (`AUC = 0.922`) |
+| Verified passages | `57` folk-medicine accounts + all cited quotes | Linked to canvas numbers & BSB IIIF URLs |
+| Archival scans / weights | MDZ IIIF / `re-v1` stack | `Public Domain Mark 1.0` scans; `CC BY-SA 4.0` transcriptions |
+
 ## 2. Corpus coverage and catalog notes
 
 The Bayerische Staatsbibliothek digitization covers `212` volumes representing `239` canonical 1860 *Physikatsbezirke* across seven historical *Regierungsbezirke*:

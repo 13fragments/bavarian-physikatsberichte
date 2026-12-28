@@ -3,7 +3,6 @@ title: "Bavarian Physikatsberichte (BSB Cgm 6874, 1858-1861): Complete Transcrip
 message: "If you use this dataset or pipeline, please cite it using the metadata below."
 type: dataset
 authors:
-  - name: "13fragments"
   - family-names: "Gruber"
     given-names: "Christian"
     orcid: "https://orcid.org/0009-0004-8520-1529"
@@ -26,6 +25,9 @@ references:
   - type: software
     title: "Kurrent Transcriber 1B"
     authors:
-      - name: "13fragments"
+      - family-names: "Gruber"
+        given-names: "Christian"
+        affiliation: "13fragments"
+        orcid: "https://orcid.org/0009-0004-8520-1529"
     doi: "10.5281/zenodo.24342061"
     url: "https://huggingface.co/13fragments/kurrent-transcriber-1b"
